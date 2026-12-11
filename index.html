@@ -4,15 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Donatku - Donat Lezat</title>
+
+    <title>Donatku - Toko Donat Online</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-<header>
+<header class="header">
     <nav class="navbar">
-        <h2 class="logo">🍩 Donatku</h2>
+
+        <a href="#home" class="logo">🍩 Donatku</a>
 
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
@@ -21,68 +29,194 @@
             <li><a href="#contact">Kontak</a></li>
         </ul>
 
-        <button class="cart-btn" onclick="toggleCart()">
-            🛒 Keranjang <span id="cart-count">0</span>
+        <button class="cart-btn" id="open-cart">
+            🛒 Keranjang
+            <span id="cart-count">0</span>
         </button>
+
     </nav>
 </header>
 
-<section class="hero" id="home">
-    <div class="hero-content">
-        <h1>Donat Enak,<br><span>Bikin Bahagia!</span></h1>
-        <p>Rasakan kelembutan donat premium dengan berbagai topping
-           lezat yang dibuat fresh setiap hari.</p>
-        <a href="#menu" class="btn">Pesan Sekarang</a>
-    </div>
-    <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=700" alt="Donat lezat">
-    </div>
-</section>
+<main>
 
-<section class="menu-section" id="menu">
-    <h2>Menu Donat Kami 🍩</h2>
-    <p class="subtitle">Pilih rasa favoritmu!</p>
+    <!-- HERO -->
 
-    <div class="product-container" id="product-list"></div>
-</section>
+    <section class="hero" id="home">
 
-<section class="about" id="about">
-    <h2>Tentang Donatku</h2>
-    <p>
-        Donatku adalah toko donat yang menyediakan berbagai macam
-        donat lezat dengan bahan berkualitas. Dibuat fresh setiap hari
-        untuk menemani hari-harimu.
-    </p>
-</section>
+        <div class="hero-content">
 
-<section class="contact" id="contact">
-    <h2>Hubungi Kami</h2>
-    <p>Ingin pesan donat untuk acara spesialmu?</p>
-    <a href="https://wa.me/6281234567890" class="btn">
-        Hubungi WhatsApp
-    </a>
-</section>
+            <span class="hero-label">🍩 Fresh Every Day</span>
+
+            <h1>
+                Donat Enak,<br>
+                <span>Bikin Bahagia!</span>
+            </h1>
+
+            <p>
+                Nikmati kelembutan donat premium dengan
+                berbagai topping lezat yang dibuat fresh
+                setiap hari.
+            </p>
+
+            <a href="#menu" class="btn">
+                Pesan Sekarang →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=900"
+                alt="Donat cokelat"
+            >
+        </div>
+
+    </section>
+
+    <!-- MENU -->
+
+    <section class="menu-section" id="menu">
+
+        <div class="section-heading">
+            <span>MENU FAVORIT</span>
+            <h2>Donat Pilihan Kami 🍩</h2>
+            <p>Pilih donat favoritmu dan pesan sekarang!</p>
+        </div>
+
+        <div id="connection-status" class="status">
+            Menghubungkan ke database...
+        </div>
+
+        <div class="product-container" id="product-list">
+            <p class="loading">Memuat produk...</p>
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <div class="about-content">
+            <span>TENTANG KAMI</span>
+
+            <h2>Manisnya Kebahagiaan di Setiap Gigitan</h2>
+
+            <p>
+                Donatku menyediakan donat lembut dan lezat
+                dengan bahan berkualitas. Setiap donat dibuat
+                dengan penuh perhatian untuk memberikan
+                pengalaman terbaik kepada pelanggan.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+        <h2>Ingin Pesan Donat?</h2>
+
+        <p>
+            Hubungi kami untuk pemesanan donat
+            harian maupun acara spesial.
+        </p>
+
+        <a href="#" id="contact-whatsapp" class="btn">
+            Hubungi WhatsApp
+        </a>
+
+    </section>
+
+</main>
 
 <footer>
     <p>© 2026 Donatku. All Rights Reserved.</p>
 </footer>
 
-<!-- Keranjang -->
-<div class="cart-overlay" id="cart">
+
+<!-- CART MODAL -->
+
+<div class="overlay" id="cart-overlay">
+
     <div class="cart-box">
-        <button class="close-btn" onclick="toggleCart()">✕</button>
+
+        <button class="close-btn" id="close-cart">✕</button>
+
         <h2>🛒 Keranjang Belanja</h2>
 
-        <div id="cart-items"></div>
+        <div id="cart-items">
+            <p>Keranjang masih kosong.</p>
+        </div>
 
-        <h3>Total: <span id="total">Rp 0</span></h3>
+        <div class="cart-total">
+            <span>Total Belanja</span>
+            <strong id="total">Rp0</strong>
+        </div>
 
-        <button class="checkout-btn" onclick="checkout()">
-            Checkout WhatsApp
+        <button class="checkout-btn" id="checkout-btn">
+            Checkout Sekarang
         </button>
+
     </div>
+
 </div>
 
+
+<!-- CHECKOUT MODAL -->
+
+<div class="overlay" id="checkout-overlay">
+
+    <div class="checkout-box">
+
+        <button class="close-btn" id="close-checkout">✕</button>
+
+        <h2>Data Pemesanan</h2>
+
+        <p>Lengkapi data untuk melanjutkan pesanan.</p>
+
+        <form id="checkout-form">
+
+            <label for="customer-name">Nama Lengkap</label>
+
+            <input
+                type="text"
+                id="customer-name"
+                placeholder="Masukkan nama lengkap"
+                maxlength="100"
+                required
+                minlength="2"
+            >
+
+            <label for="customer-phone">Nomor WhatsApp</label>
+
+            <input
+                type="tel"
+                id="customer-phone"
+                placeholder="Contoh: 081234567890"
+                maxlength="30"
+                required
+            >
+
+            <button type="submit" id="submit-order">
+                Simpan dan Pesan
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- SUPABASE LIBRARY -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- JAVASCRIPT -->
+
 <script src="script.js"></script>
+
 </body>
 </html>
