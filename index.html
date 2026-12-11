@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donatku - Donat Lezat</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">🍩 Donatku</h2>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 Keranjang <span id="cart-count">0</span>
+        </button>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Donat Enak,<br><span>Bikin Bahagia!</span></h1>
+        <p>Rasakan kelembutan donat premium dengan berbagai topping
+           lezat yang dibuat fresh setiap hari.</p>
+        <a href="#menu" class="btn">Pesan Sekarang</a>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=700" alt="Donat lezat">
+    </div>
+</section>
+
+<section class="menu-section" id="menu">
+    <h2>Menu Donat Kami 🍩</h2>
+    <p class="subtitle">Pilih rasa favoritmu!</p>
+
+    <div class="product-container" id="product-list"></div>
+</section>
+
+<section class="about" id="about">
+    <h2>Tentang Donatku</h2>
+    <p>
+        Donatku adalah toko donat yang menyediakan berbagai macam
+        donat lezat dengan bahan berkualitas. Dibuat fresh setiap hari
+        untuk menemani hari-harimu.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Hubungi Kami</h2>
+    <p>Ingin pesan donat untuk acara spesialmu?</p>
+    <a href="https://wa.me/6281234567890" class="btn">
+        Hubungi WhatsApp
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 Donatku. All Rights Reserved.</p>
+</footer>
+
+<!-- Keranjang -->
+<div class="cart-overlay" id="cart">
+    <div class="cart-box">
+        <button class="close-btn" onclick="toggleCart()">✕</button>
+        <h2>🛒 Keranjang Belanja</h2>
+
+        <div id="cart-items"></div>
+
+        <h3>Total: <span id="total">Rp 0</span></h3>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Checkout WhatsApp
+        </button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
